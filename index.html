@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Aurelia Motors | Premium Car Dealership</title>
+    <meta name="description"
+        content="Aurelia Motors: premium new and pre-owned cars, financing estimates, test drives and trade-ins. Demo dealership website.">
+    <meta property="og:title" content="Aurelia Motors | Premium Car Dealership">
+    <meta property="og:description"
+        content="Browse luxury, electric, hybrid and performance vehicles. Book a test drive today.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"Aurelia Motors","description":"Premium car dealership (demo)","telephone":"+234 916 423 30308","address":{"@type":"PostalAddress","streetAddress":"1 Showroom Avenue","addressLocality":"Your City"},"openingHours":"Mo-Sa 09:00-18:00"}</script>
+    <style>
+        :root {
+            --bg: #0a0b0d;
+            --card: #14161a;
+            --line: #262a31;
+            --tx: #f3f1ea;
+            --mut: #a2a8b3;
+            --gold: #d4af37;
+            --r: 18px
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font: 400 16px/1.65 Manrope, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--tx)
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo,
+        .price {
+            font-family: Syne, "Arial Black", sans-serif;
+            line-height: 1.1;
+            letter-spacing: -.025em
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 7vw, 5rem);
+            font-weight: 800
+        }
+
+        h1.h {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            margin: 6px 0 16px
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            font-weight: 700;
+            margin-bottom: 12px
+        }
+
+        h3 {
+            font-size: 1.12rem;
+            margin-bottom: 6px
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        ul {
+            padding-left: 18px;
+            color: var(--mut)
+        }
+
+        svg,
+        img {
+            display: block;
+            max-width: 100%
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 20px
+        }
+
+        section,
+        .pg {
+            padding: 72px 0
+        }
+
+        .skip {
+            position: absolute;
+            left: -999px
+        }
+
+        .skip:focus {
+            left: 12px;
+            top: 12px;
+            z-index: 99;
+            background: #fff;
+            color: #000;
+            padding: 8px 12px
+        }
+
+        :focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font-size: .75rem
+        }
+
+        .lead,
+        .meta {
+            color: var(--mut)
+        }
+
+        .lead {
+            max-width: 62ch
+        }
+
+        .meta {
+            font-size: .88rem
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 99px;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: #111;
+            font: 700 .95rem Manrope, sans-serif;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--tx)
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px #d4af3733
+        }
+
+        .btn.sm {
+            padding: 8px 14px;
+            font-size: .82rem
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #0a0b0dd9;
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 14px
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .logo b {
+            color: var(--gold)
+        }
+
+        nav ul {
+            display: flex;
+            gap: 16px;
+            list-style: none;
+            padding: 0;
+            font-size: .86rem;
+            font-weight: 600
+        }
+
+        nav a {
+            color: var(--mut)
+        }
+
+        nav a:hover,
+        nav a[aria-current] {
+            color: var(--gold)
+        }
+
+        .acts {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .burger {
+            display: none
+        }
+
+        @media(max-width:1060px) {
+            .burger {
+                display: inline-flex
+            }
+
+            nav ul {
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg);
+                padding: 20px;
+                display: none;
+                border-bottom: 1px solid var(--line)
+            }
+
+            nav.open ul {
+                display: flex
+            }
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 0;
+            background: radial-gradient(60% 60% at 78% 40%, #d4af3726, transparent), linear-gradient(180deg, #0a0b0d, #13151b) center/cover
+        }
+
+        .hero .wrap {
+            position: relative
+        }
+
+        .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 26px 0
+        }
+
+        .sb,
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            align-items: end
+        }
+
+        .sb {
+            background: #14161ae6;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 16px;
+            max-width: 780px
+        }
+
+        .filters {
+            margin-bottom: 16px
+        }
+
+        .sel,
+        label {
+            display: grid;
+            gap: 4px;
+            font-size: .8rem;
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        select,
+        input,
+        textarea {
+            font: inherit;
+            color: var(--tx);
+            background: #0d0e11;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px 12px;
+            width: 100%
+        }
+
+        textarea {
+            min-height: 100px
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold)
+        }
+
+        [aria-invalid=true] {
+            border-color: #ff6b6b
+        }
+
+        .err {
+            color: #ff8a8a;
+            font-size: .78rem;
+            min-height: 1em
+        }
+
+        .grid {
+            display: grid;
+            gap: 22px;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr))
+        }
+
+        .g2 {
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr))
+        }
+
+        .card,
+        .box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            overflow: hidden;
+            transition: .25s
+        }
+
+        .box {
+            padding: 24px
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 18px 40px #0008
+        }
+
+        .ph {
+            aspect-ratio: 16/10;
+            background: #101114;
+            display: block;
+            position: relative
+        }
+
+        .pm {
+            position: absolute;
+            inset: 0
+        }
+
+        .pm img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .sk {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, #16181d 30%, #22262d 50%, #16181d 70%) 0 0/200% 100%;
+            animation: sh 1.4s linear infinite
+        }
+
+        @keyframes sh {
+            to {
+                background-position: -200% 0
+            }
+        }
+
+        .np {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: var(--mut);
+            font-size: .85rem;
+            padding: 12px
+        }
+
+        .tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #000b;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 2px 10px;
+            font-size: .72rem
+        }
+
+        .tag.ok {
+            color: #7ee2a8
+        }
+
+        .cb {
+            padding: 18px
+        }
+
+        .cb small {
+            color: var(--mut)
+        }
+
+        .price {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin: 6px 0
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0
+        }
+
+        .chip {
+            background: transparent;
+            color: var(--tx);
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font: 600 .85rem Manrope, sans-serif
+        }
+
+        .chip[aria-pressed=true],
+        .chip:hover {
+            background: var(--gold);
+            color: #111;
+            border-color: var(--gold)
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            text-align: center
+        }
+
+        .stats b {
+            font: 800 2.8rem Syne, sans-serif;
+            color: var(--gold);
+            display: block
+        }
+
+        .slider {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 6px 0 12px
+        }
+
+        .slider>* {
+            flex: 0 0 min(340px, 85%);
+            scroll-snap-align: start
+        }
+
+        .stars {
+            color: var(--gold);
+            letter-spacing: 2px
+        }
+
+        .tw {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top
+        }
+
+        .det {
+            display: grid;
+            gap: 32px;
+            grid-template-columns: 1.3fr 1fr
+        }
+
+        @media(max-width:860px) {
+            .det {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .gm {
+            display: block;
+            width: 100%;
+            border: 0;
+            border-radius: var(--r);
+            overflow: hidden;
+            background: #101114;
+            cursor: zoom-in;
+            padding: 0
+        }
+
+        .gm span {
+            display: block
+        }
+
+        .gbox {
+            position: relative;
+            aspect-ratio: 16/10
+        }
+
+        .gbox>img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .ths {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        .th {
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #101114;
+            padding: 0;
+            cursor: pointer
+        }
+
+        .th[aria-current=true] {
+            border-color: var(--gold)
+        }
+
+        .th img {
+            width: 100%;
+            aspect-ratio: 16/10;
+            object-fit: cover
+        }
+
+        .spec {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 24px 0
+        }
+
+        .spec div {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px
+        }
+
+        .spec small {
+            display: block;
+            color: var(--mut)
+        }
+
+        dialog {
+            width: min(94vw, 980px);
+            margin: auto;
+            background: #0a0b0d;
+            color: var(--tx);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 16px
+        }
+
+        dialog::backdrop {
+            background: #000d
+        }
+
+        .lbr {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .lbr #lbi {
+            flex: 1
+        }
+
+        #lbi img {
+            width: 100%;
+            max-height: 78vh;
+            object-fit: contain
+        }
+
+        .ok {
+            margin-top: 18px;
+            border-color: #2f7d4f
+        }
+
+        .wa {
+            position: fixed;
+            right: 18px;
+            bottom: calc(18px + env(safe-area-inset-bottom));
+            z-index: 60;
+            background: #25d366;
+            color: #06210f;
+            font-weight: 800;
+            border-radius: 99px;
+            padding: 13px 18px;
+            box-shadow: 0 10px 30px #0009
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: 90px;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: #111;
+            padding: 10px 18px;
+            border-radius: 99px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 70
+        }
+
+        #toast.show {
+            opacity: 1
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 48px 0 96px;
+            color: var(--mut)
+        }
+
+        .fg {
+            display: grid;
+            gap: 28px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))
+        }
+
+        footer a {
+            display: block
+        }
+
+        footer a:hover {
+            color: var(--gold)
+        }
+
+        #pv img {
+            max-width: 220px;
+            border-radius: 12px;
+            margin-top: 8px
+        }
+
+        .c {
+            text-align: center;
+            margin-top: 24px
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s, transform .7s
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .sk {
+                animation: none
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#app">Skip to content</a>
+    <header>
+        <div class="wrap nav">
+            <a class="logo" href="#/home" aria-label="Aurelia Motors home"><svg width="28" height="28"
+                    viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M16 2 30 30H22L16 17 10 30H2Z" fill="#d4af37" />
+                </svg>Aurelia<b>Motors</b></a>
+            <nav id="nav" aria-label="Main">
+                <ul>
+                    <li><a href="#/home">Home</a></li>
+                    <li><a href="#/inventory">Inventory</a></li>
+                    <li><a href="#/brands">Brands</a></li>
+                    <li><a href="#/financing">Financing</a></li>
+                    <li><a href="#/sell">Sell Your Car</a></li>
+                    <li><a href="#/compare">Compare</a></li>
+                    <li><a href="#/reviews">Reviews</a></li>
+                    <li><a href="#/blog">Blog</a></li>
+                    <li><a href="#/about">About</a></li>
+                    <li><a href="#/contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="acts"><a class="btn ghost sm" href="#/dashboard" aria-label="Saved vehicles and dashboard">♥
+                    <span id="fc">0</span></a><a class="btn sm" href="#/test-drive">Test Drive</a><button
+                    class="btn ghost sm burger" aria-expanded="false" aria-controls="nav">Menu</button></div>
+        </div>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <footer>
+        <div class="wrap">
+            <div class="fg">
+                <div><a class="logo" href="#/home" style="color:var(--tx)">Aurelia<b>Motors</b></a>
+                    <p>Premium vehicles, honest service. Demo brand: edit details in the CFG object.</p>
+                </div>
+                <div>
+                    <h3 style="color:var(--tx)">Explore</h3><a href="#/inventory">Inventory</a><a
+                        href="#/compare">Compare</a><a href="#/financing">Financing</a><a
+                        href="#/dashboard">Dashboard</a>
+                </div>
+                <div>
+                    <h3 style="color:var(--tx)">Company</h3><a href="#/about">About</a><a href="#/reviews">Reviews</a><a
+                        href="#/blog">Blog</a><a href="#/contact">Contact</a>
+                </div>
+                <div>
+                    <h3 style="color:var(--tx)">Follow</h3><a href="https://instagram.com/" rel="noopener"
+                        target="_blank">Instagram</a><a href="https://facebook.com/" rel="noopener"
+                        target="_blank">Facebook</a><a href="https://tiktok.com/" rel="noopener"
+                        target="_blank">TikTok</a><a href="https://youtube.com/" rel="noopener"
+                        target="_blank">YouTube</a>
+                </div>
+            </div>
+            <p class="meta" style="margin-top:28px">© 2026 Aurelia Motors. Demonstration website: vehicles, reviews and
+                figures are illustrative. Vehicle photos: Wikimedia Commons contributors; each vehicle page shows the
+                photo credit, licence and source link.</p>
+        </div>
+    </footer>
+    <a class="wa" id="waf" target="_blank" rel="noopener">WhatsApp</a>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        'use strict';
+        /* ===== Helpers ===== */
+        const q = (s, r = document) => r.querySelector(s), qa = (s, r = document) => [...r.querySelectorAll(s)];
+        const wc = (f, w = 1200) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.replace(/ /g, '_')) + '?width=' + w;
+        /* Editable business settings */
+        const CFG = { name: 'Aurelia Motors', wa: '9164230308', phone: '+234 916 423 0308', email: 'devinwithdaniel.com', addr: '1 Showroom Avenue, Your City', cur: 'USD', hero: wc('Porsche 992 Carrera S coupe IMG 5838.jpg', 1920) };
+        /* Pinned photos (optional): exact Wikimedia Commons filenames. Any car not listed gets real photos found automatically. */
+        const PH = { 'bmw-m4': '2019 BMW M4 Competition 2.jpg', 'mb-g63': 'Mercedes-Benz G-Klasse (W463) G 63 AMG (2018) (52573631545).jpg', 'p-911': 'Porsche 992 Carrera S coupe IMG 5838.jpg', 'tesla-s': 'Tesla Model S (53111635660).jpg', 'bent-gt': 'Bentley Continental GT V8 (51516454280).jpg', 'rr-auto': '2022 Land Rover Range Rover SE P440e AWD Automatic 3.0 Front.jpg', 'vette': '2022 Chevrolet Corvette C8 Stingray Auto.jpg' };
+        const usd = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: CFG.cur, maximumFractionDigits: 0 }).format(n);
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const wa = t => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(t)}`;
+        const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
+        const log = (k, o) => { const a = store.get(k, []); a.unshift({ ...o, at: new Date().toLocaleDateString() }); store.set(k, a.slice(0, 20)) };
+        const pmt = (P, apr, n) => { const r = apr / 1200; return r ? P * r / (1 - (1 + r) ** -n) : P / n };
+        const go = h => location.hash === h ? route() : (location.hash = h);
+        const today = new Date().toISOString().slice(0, 10);
+        /* ===== Data: id, brand, model, year, price, km, transmission, fuel, body, engine, condition, location, status, photo search, title filter ===== */
+        const BODY = ['SUV', 'Sedan', 'Coupe', 'Sports', 'Luxury', 'Truck'], FUEL = ['Petrol', 'Diesel', 'Hybrid', 'Electric'], CATS = [...BODY, 'Electric', 'Hybrid'], LOCS = ['Main Showroom', 'City Centre Branch', 'Airport Road Branch'];
+        const V = [
+            ['bmw-m4', 'BMW', 'M4 Competition', 2023, 89500, 4200, 'Automatic', 'Petrol', 'Coupe', '3.0L twin-turbo I6, 503 hp', 'Used', LOCS[0], 'Available', 'BMW M4 Competition G82', 'm4'],
+            ['mb-g63', 'Mercedes-Benz', 'G63 AMG', 2022, 189000, 11800, 'Automatic', 'Petrol', 'SUV', '4.0L twin-turbo V8, 577 hp', 'Used', LOCS[0], 'Available', 'Mercedes-AMG G 63', 'g[ -]?63|g[ -]?(klasse|class)'],
+            ['p-911', 'Porsche', '911 Carrera S', 2022, 148000, 9600, 'Automatic', 'Petrol', 'Sports', '3.0L twin-turbo flat-6, 443 hp', 'Used', LOCS[1], 'Reserved', 'Porsche 911 Carrera S 992', '911|992'],
+            ['tesla-s', 'Tesla', 'Model S Plaid', 2023, 94000, 7300, 'Automatic', 'Electric', 'Sedan', 'Tri-motor electric, 1,020 hp', 'Used', LOCS[0], 'Available', 'Tesla Model S', 'model s'],
+            ['bent-gt', 'Bentley', 'Continental GT', 2021, 215000, 15400, 'Automatic', 'Petrol', 'Luxury', '4.0L twin-turbo V8, 542 hp', 'Used', LOCS[1], 'Available', 'Bentley Continental GT', 'continental'],
+            ['rr-auto', 'Land Rover', 'Range Rover Autobiography', 2023, 165000, 5100, 'Automatic', 'Hybrid', 'SUV', '3.0L plug-in hybrid I6, 503 hp', 'Used', LOCS[0], 'Available', 'Range Rover L460', 'range rover'],
+            ['hilux-gr', 'Toyota', 'Hilux GR Sport', 2023, 52000, 8900, 'Automatic', 'Diesel', 'Truck', '2.8L turbo-diesel, 201 hp', 'Used', LOCS[2], 'Available', 'Toyota Hilux GR Sport', 'hilux'],
+            ['f150-l', 'Ford', 'F-150 Lightning', 2023, 68000, 6200, 'Automatic', 'Electric', 'Truck', 'Dual-motor electric, 580 hp', 'Used', LOCS[2], 'Available', 'Ford F-150 Lightning', 'f-?150'],
+            ['lexus-es', 'Lexus', 'ES 300h', 2022, 46000, 18700, 'Automatic', 'Hybrid', 'Sedan', '2.5L hybrid, 215 hp', 'Used', LOCS[1], 'Available', 'Lexus ES 300h', 'lexus|es ?300|es ?350'],
+            ['vette', 'Chevrolet', 'Corvette Stingray', 2022, 84000, 6800, 'Manual', 'Petrol', 'Sports', '6.2L V8, 495 hp', 'Used', LOCS[0], 'Sold', 'Chevrolet Corvette C8', 'corvette'],
+            ['mb-s580', 'Mercedes-Benz', 'S 580', 2023, 132000, 3900, 'Automatic', 'Petrol', 'Luxury', '4.0L twin-turbo V8 mild-hybrid, 496 hp', 'New', LOCS[0], 'Available', 'Mercedes-Benz S 580 W223', 's[ -]?(580|500|450|class|klasse)|w223'],
+            ['crv-h', 'Honda', 'CR-V Hybrid', 2023, 38000, 9400, 'Automatic', 'Hybrid', 'SUV', '2.0L hybrid, 204 hp', 'Used', LOCS[2], 'Available', 'Honda CR-V hybrid', 'cr-?v']
+        ].map(([id, brand, model, year, price, km, trans, fuel, body, engine, cond, loc, status, term, must]) => ({ id, brand, model, year, price, km, trans, fuel, body, engine, cond, loc, status, term, must, name: `${year} ${brand} ${model}` }));
+        const brands = [...new Set(V.map(v => v.brand))].sort();
+        const REV = [['Adaeze O.', 5, 'Transparent from first enquiry to handover. The car was exactly as described.'], ['Michael T.', 5, 'The finance estimate and test drive were arranged within a day. Excellent team.'], ['Sara K.', 4, 'Great selection and no pressure. Trade-in valuation was fair.'], ['David L.', 5, 'Detailed inspection report gave me total confidence in my purchase.'], ['Ngozi B.', 5, 'Professional, friendly and quick to answer every WhatsApp message.'], ['Tom R.', 4, 'Smooth delivery and a spotless car. Would buy here again.']];
+        const BLOG = [
+            ['maintenance', 'Seven habits that protect your car’s resale value', 'Maintenance', '12 Nov 2026', ['Follow the service schedule, use quality fluids and keep every receipt. A documented history is the strongest resale argument you can make.', 'Check tyre pressure monthly, rotate tyres on time and fix warning lights early, before small faults become expensive repairs.']],
+            ['first-car', 'Buying your first vehicle: a calm, practical guide', 'Buying guide', '5 Nov 2026', ['Set a total budget that includes insurance, fuel and maintenance, then shortlist reliable models with strong service history.', 'Always test drive, request an independent inspection and compare financing offers before you commit.']],
+            ['luxury', 'What defines a true luxury car today', 'Luxury', '29 Oct 2026', ['Craftsmanship, refinement and effortless performance matter more than badges. Look at materials, quietness and ride comfort.', 'Ownership experience counts too: warranty, concierge servicing and strong residual values.']],
+            ['ev', 'Electric vehicles: range, charging and real costs', 'Electric', '21 Oct 2026', ['Real-world range depends on speed, temperature and load. Home charging usually makes EV running costs far lower than petrol.', 'Check charger access on your regular routes and battery warranty terms before buying.']],
+            ['safety', 'Safety features that genuinely matter', 'Safety', '14 Oct 2026', ['Automatic emergency braking, blind-spot monitoring and a 360° camera prevent the most common everyday collisions.', 'Check independent crash ratings and make sure driver-assist systems are fully functional on any used car.']],
+            ['news', 'Industry news: what is changing in the used-car market', 'News', '7 Oct 2026', ['Certified pre-owned programmes and online-first buying are changing expectations for transparency and speed.', 'Expect clearer pricing, longer warranties and more electrified models in the pre-owned market.']]
+        ];
+        /* ===== Real photos only: Wikimedia Commons (no illustrations anywhere) ===== */
+        const BADX = /logo|badge|emblem|diagram|drawing|cutaway|poster|brochure|museum|toy|lego|model ?car|miniature|crash|wreck|interior|dashboard|cockpit|cabin|steering|engine|wheel|tyre|tire|detail|headlight|taillight|grille|factory|assembly|prototype|concept|camouflage|render/i, INTX = /interior|dashboard|cockpit|cabin|steering|infotainment/i;
+        const clean = s => s ? String(s).replace(/<[^>]*>/g, '').trim() : '';
+        async function cq(term, must, interior) {
+            const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=1200&iiextmetadatafilter=Artist|LicenseShortName&gsrsearch=' + encodeURIComponent(term + ' filetype:bitmap');
+            const r = await fetch(u); if (!r.ok) throw new Error('api'); const j = await r.json();
+            return Object.values(j.query?.pages || {}).filter(p => p.imageinfo).sort((a, b) => a.index - b.index).map(p => { const i = p.imageinfo[0], m = i.extmetadata || {}; return { title: p.title.replace(/^File:/, ''), src: i.thumburl || i.url, w: i.width, h: i.height, mime: i.mime, page: i.descriptionurl, credit: clean(m.Artist?.value) || 'Wikimedia Commons contributor', lic: clean(m.LicenseShortName?.value) } })
+                .filter(p => p.mime === 'image/jpeg' && p.w >= 900 && p.w / p.h > 1.25 && p.w / p.h < 2.2 && must.test(p.title) && (interior ? INTX.test(p.title) : !BADX.test(p.title)))
+                .map(p => ({ kind: interior ? 'Interior' : 'Exterior', src: p.src, page: p.page, credit: p.credit, lic: p.lic, key: p.title }));
+        }
+        const PA = {}, PP = new Map(), BAD = new Set();
+        function getPhotos(v, full) {
+            const k = v.id + (full ? ':f' : ''); if (PP.has(k)) return PP.get(k);
+            const p = (async () => {
+                const c = store.get('ph1:' + v.id, null);
+                if (c && Date.now() - c.t < 6048e5 && (c.full || !full) && c.a.length) return PA[v.id] = c.a;
+                const must = new RegExp(v.must, 'i'), fb = v.brand + ' ' + v.model, f = PH[v.id], out = [];
+                if (f) out.push({ kind: 'Exterior', src: wc(f, 1200), page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_')), credit: 'Wikimedia Commons contributor', lic: 'see source page', key: f });
+                if (!full && f) return PA[v.id] = out;
+                const run = async i => { try { const s = i ? ' interior' : ''; let r = await cq(v.term + s, must, i); if (!r.length) r = await cq(fb + s, must, i); return r } catch { return null } };
+                const [ex, inn] = await Promise.all([run(false), full ? run(true) : Promise.resolve([])]);
+                const add = (r, n) => (r || []).filter(x => !out.some(o => o.key === x.key)).slice(0, n).forEach(x => out.push(x));
+                add(ex, f ? 2 : 3); add(inn, 2);
+                if (ex && out.length) store.set('ph1:' + v.id, { t: Date.now(), full: !!full, a: out });
+                if (!out.length) PP.delete(k);
+                return PA[v.id] = out;
+            })();
+            PP.set(k, p); return p;
+        }
+        const media = v => `<div class="pm" data-pm="${v.id}" data-alt="${esc(v.name)}"><span class="sk"></span></div>`;
+        const noPhoto = el => { el.innerHTML = '<span class="np">Photo unavailable.<br>Check your connection and refresh.</span>' };
+        const showPh = (el, a, i) => { el.innerHTML = `<img src="${esc(a[i].src)}" alt="${esc(el.dataset.alt)}" width="640" height="400" loading="lazy" data-k="${esc(a[i].key)}">` };
+        function hydrate() { qa('[data-pm]:not([data-done])').forEach(el => { el.dataset.done = 1; getPhotos(V.find(x => x.id === el.dataset.pm), false).then(a => { if (el.isConnected) a.length ? showPh(el, a, 0) : noPhoto(el) }) }) }
+        document.addEventListener('error', e => {
+            const t = e.target, el = t.tagName === 'IMG' && t.closest('[data-pm]'); if (!el) return;
+            BAD.add(t.dataset.k); const v = V.find(x => x.id === el.dataset.pm);
+            const pick = a => { const k = a.findIndex(x => !BAD.has(x.key)); k < 0 ? noPhoto(el) : showPh(el, a, k) };
+            el.dataset.full ? pick(PA[v.id] || []) : (el.dataset.full = 1, getPhotos(v, true).then(pick));
+        }, true);
+        /* ===== Builders ===== */
+        const sel = (id, l, o, any, f) => `<label class="sel">${l}<select id="${id}"><option value="">${any}</option>${o.map(x => `<option value="${x}">${f ? f(x) : x}</option>`).join('')}</select></label>`;
+        const fld = (l, n, t = 'text', x = 'required', e = 'Please complete this field') => `<label>${l}<input name="${n}" id="${n}" type="${t}" ${x} data-err="${e}"><span class="err" role="alert"></span></label>`;
+        const fsel = (l, n, o) => `<label>${l}<select name="${n}" id="${n}" required data-err="Please choose an option"><option value="">Select…</option>${o.map(x => `<option>${esc(x)}</option>`).join('')}</select><span class="err" role="alert"></span></label>`;
+        const stars = n => `<span class="stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>`;
+        const eco = v => ({ Electric: '≈ 480 km range', Hybrid: '≈ 5.4 L/100 km', Diesel: '≈ 8.2 L/100 km', Petrol: '≈ 10.5 L/100 km' })[v.fuel];
+        const feat = v => v.fuel === 'Electric' ? 'Fast charging, over-the-air updates, 360° camera' : 'Adaptive cruise, 360° camera, premium audio';
+        const FAV = id => favs.includes(id);
+        const card = v => `<article class="card"><a class="ph" href="#/vehicle/${v.id}" aria-label="${esc(v.name)} details">${media(v)}<span class="tag ${v.status === 'Available' ? 'ok' : ''}">${v.status}</span></a><div class="cb"><small>${v.brand} · ${v.body} · ${v.loc}</small><h3><a href="#/vehicle/${v.id}">${v.name}</a></h3><p class="price">${usd(v.price)}</p><p class="meta">${v.km.toLocaleString()} km · ${v.trans} · ${v.fuel}</p><div class="row"><button class="btn sm" data-fav="${v.id}" aria-pressed="${FAV(v.id)}">♡ Save</button><button class="btn ghost sm" data-cmp="${v.id}">Compare</button></div></div></article>`;
+        const revCard = r => `<figure class="box"><p class="stars">${stars(r[1])}</p><blockquote style="margin:10px 0">“${r[2]}”</blockquote><figcaption class="meta"><b style="color:var(--gold)">${r[0].split(' ').map(w => w[0]).join('')}</b> · ${r[0]} · demo review</figcaption></figure>`;
+        const blogCard = b => `<article class="card"><div class="cb"><small>${b[2]} · ${b[3]}</small><h3><a href="#/blog/${b[0]}">${b[1]}</a></h3><p class="meta">${b[4][0].slice(0, 90)}…</p><a class="eyebrow" href="#/blog/${b[0]}">Read article →</a></div></article>`;
+        const slider = () => `<div class="slider" id="sl" tabindex="0" role="region" aria-label="Customer reviews">${REV.map(revCard).join('')}</div><div class="row"><button class="btn ghost sm" data-sl="-1" aria-label="Previous reviews">←</button><button class="btn ghost sm" data-sl="1" aria-label="Next reviews">→</button></div>`;
+        const contactBox = () => `<div class="box"><h3>Visit ${CFG.name}</h3><p class="lead">${esc(CFG.addr)}<br>Mon–Sat 09:00–18:00 · Sun by appointment</p><div class="row"><a class="btn sm" href="tel:${CFG.phone.replace(/\s/g, '')}">Call ${CFG.phone}</a><a class="btn ghost sm" href="mailto:${CFG.email}">Email</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${wa('Hello ' + CFG.name)}">WhatsApp</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CFG.addr)}">Open map</a></div></div>`;
+        /* ===== Pages ===== */
+        const F0 = { q: '', brand: '', body: '', fuel: '', trans: '', year: '', max: '', cat: '', sort: 'new', n: 6 }; let F = { ...F0 };
+        let favs = store.get('fav', []), cmp = store.get('cmp', []);
+        const home = () => ({
+            title: 'Premium Cars', html: `
+<section class="hero" ${CFG.hero ? `style="background-image:linear-gradient(90deg,#0a0b0dee,#0a0b0d66),url('${esc(CFG.hero)}')"` : ''}><div class="wrap"><p class="eyebrow">Premium automotive dealership</p><h1>Drive the<br>extraordinary.</h1><p class="lead" style="margin-top:16px">Hand-selected luxury, performance and electric vehicles, inspected to the finest detail and delivered with concierge-level service.</p>
+<div class="cta"><a class="btn" href="#/inventory">Explore Inventory</a><a class="btn ghost" href="#/sell">Sell Your Car</a><a class="btn ghost" href="#/test-drive">Book a Test Drive</a></div>
+<form class="sb" data-form="search" aria-label="Vehicle search">${sel('h-brand', 'Brand', brands, 'Any brand')}${sel('h-body', 'Body type', BODY, 'Any type')}${sel('h-max', 'Max price', [50000, 100000, 150000, 250000], 'Any price', x => 'Up to ' + usd(x))}<button class="btn">Search</button></form></div></section>
+<section class="wrap rv"><p class="eyebrow">Featured</p><h2>Featured vehicles</h2><div class="grid">${V.slice(0, 4).map(card).join('')}</div><div class="c"><a class="btn ghost" href="#/inventory">View all vehicles</a></div></section>
+<section class="wrap rv"><p class="eyebrow">Brands</p><h2>Popular brands</h2><div class="chips">${brands.map(b => `<button class="chip" data-brand="${b}">${b}</button>`).join('')}</div></section>
+<section class="wrap rv"><p class="eyebrow">Why us</p><h2>Why choose ${CFG.name}</h2><div class="grid g2">${[['Inspected', 'Every vehicle passes a 150-point inspection.'], ['Transparent', 'Clear pricing, full history and no hidden fees.'], ['Flexible finance', 'Instant estimates and tailored plans.'], ['After-sales care', 'Warranty, servicing and concierge support.']].map(x => `<div class="box"><h3>${x[0]}</h3><p class="lead">${x[1]}</p></div>`).join('')}</div></section>
+<section class="wrap rv"><div class="stats">${[['1200', '+', 'Cars delivered'], ['15', '+', 'Years of experience'], ['98', '%', 'Satisfaction (demo)'], ['3', '', 'Showrooms']].map(s => `<div><b data-n="${s[0]}" data-s="${s[1]}">0</b>${s[2]}</div>`).join('')}</div></section>
+<section class="wrap rv"><div class="box"><p class="eyebrow">Financing</p><h2>Know your monthly payment</h2><p class="lead">Estimate payments in seconds. Figures are illustrative, not an offer or approval.</p><div class="cta"><a class="btn" href="#/financing">Open calculator</a></div></div></section>
+<section class="wrap rv"><p class="eyebrow">Testimonials</p><h2>What customers say</h2>${slider()}</section>
+<section class="wrap rv"><p class="eyebrow">Journal</p><h2>Latest articles</h2><div class="grid">${BLOG.slice(0, 3).map(blogCard).join('')}</div></section>
+<section class="wrap rv">${contactBox()}</section>`
+        });
+        let invDraw = () => { };
+        const inv = () => ({
+            title: 'Inventory', html: `<div class="pg wrap"><p class="eyebrow">Inventory</p><h1 class="h">Find your next vehicle</h1>
+<div class="chips" role="group" aria-label="Categories">${['All', ...CATS].map(c => `<button class="chip" data-cat="${c === 'All' ? '' : c}">${c}</button>`).join('')}</div>
+<form id="flt" class="filters" role="search" onsubmit="return false"><label class="sel">Search<input type="search" id="f-q" placeholder="e.g. Porsche"></label>${sel('f-brand', 'Brand', brands, 'All')}${sel('f-body', 'Body', BODY, 'All')}${sel('f-fuel', 'Fuel', FUEL, 'All')}${sel('f-trans', 'Transmission', ['Automatic', 'Manual'], 'All')}${sel('f-year', 'Year from', [2023, 2022, 2021], 'Any')}${sel('f-max', 'Max price', [50000, 100000, 150000, 250000], 'Any', usd)}<label class="sel">Sort<select id="f-sort"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label><button type="button" class="btn ghost" id="clr">Clear all filters</button></form>
+<p id="cnt" class="meta" aria-live="polite"></p><div class="grid" id="grid"></div><p id="none" class="lead" hidden>No vehicles match your search. Try clearing a filter.</p><div class="c"><button class="btn ghost" id="more">Load more</button></div></div>`, init() {
+                const K = ['q', 'brand', 'body', 'fuel', 'trans', 'year', 'max', 'sort'];
+                const put = () => K.forEach(k => q('#f-' + k).value = F[k]);
+                const draw = () => {
+                    const f = F; let r = V.filter(v => (!f.q || v.name.toLowerCase().includes(f.q.toLowerCase())) && (!f.brand || v.brand === f.brand) && (!f.body || v.body === f.body) && (!f.fuel || v.fuel === f.fuel) && (!f.trans || v.trans === f.trans) && (!f.year || v.year >= +f.year) && (!f.max || v.price <= +f.max) && (!f.cat || v.body === f.cat || v.fuel === f.cat));
+                    r.sort((a, b) => f.sort === 'lo' ? a.price - b.price : f.sort === 'hi' ? b.price - a.price : b.year - a.year || b.price - a.price);
+                    q('#grid').innerHTML = r.slice(0, f.n).map(card).join(''); q('#cnt').textContent = `${r.length} vehicle${r.length === 1 ? '' : 's'} found`; q('#none').hidden = r.length > 0; q('#more').hidden = r.length <= f.n;
+                    qa('[data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === f.cat)); sync()
+                };
+                put(); draw();
+                q('#flt').addEventListener('input', () => { K.forEach(k => F[k] = q('#f-' + k).value); F.n = 6; draw() });
+                q('#clr').onclick = () => { F = { ...F0 }; put(); draw() }; q('#more').onclick = () => { F.n += 6; draw() };
+                invDraw = () => { F.n = 6; draw() }
+            }
+        });
+        const brandsP = () => ({ title: 'Brands', html: `<div class="pg wrap"><p class="eyebrow">Brands</p><h1 class="h">Car brands we carry</h1><div class="grid">${brands.map(b => `<div class="box"><h3>${b}</h3><p class="lead">${V.filter(v => v.brand === b).length} in stock</p><button class="btn sm" data-brand="${b}">View ${b} cars</button></div>`).join('')}</div></div>` });
+        let galNav = () => { }, galClose = () => { };
+        const veh = id => {
+            const v = V.find(x => x.id === id); if (!v) return nf();
+            const L = (t, a) => `<div class="box"><h3>${t}</h3><ul>${a.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+            const sim = V.filter(x => x.id !== v.id && (x.body === v.body || x.fuel === v.fuel || x.brand === v.brand)).slice(0, 3);
+            const msg = `Hello ${CFG.name}, I'm interested in the ${v.name} (${usd(v.price)}). Is it still available?`;
+            return {
+                title: v.name, html: `<div class="pg wrap"><a class="lead" href="#/inventory">← Back to inventory</a><div class="det" style="margin-top:18px"><div id="gal"><button class="gm" id="gopen" aria-label="Open larger view"><span id="gm" class="gbox"><span class="sk"></span></span></button><p id="gc" class="meta" aria-live="polite">Loading photos…</p><p class="meta" id="gcr"></p><p class="meta">Real photos of this model from Wikimedia Commons. Year or colour may differ from the listed car.</p><div class="ths" id="ths"></div></div>
+<div><p class="eyebrow">${v.brand} · ${v.body}</p><h1 class="h">${v.name}</h1><p class="price">${usd(v.price)}</p><p class="meta">${v.status} · ${v.loc}</p>
+<div class="row"><a class="btn" data-log="${esc(v.name)}" target="_blank" rel="noopener" href="${wa(msg)}">WhatsApp enquiry</a><a class="btn ghost" href="tel:${CFG.phone.replace(/\s/g, '')}">Call dealership</a><a class="btn ghost" href="#/test-drive/${v.id}">Book a test drive</a><button class="btn ghost" data-fav="${v.id}" aria-pressed="${FAV(v.id)}">♡ Save</button></div>
+<div class="box" style="margin-top:18px"><h3>Financing estimate</h3><p class="price">${usd(pmt(v.price * .8, 7.5, 60))}/mo</p><p class="meta">20% down, 7.5% APR, 60 months. Illustrative estimate only.</p></div></div></div>
+<p class="lead">${v.name} in ${v.cond.toLowerCase()} condition, with full service history, multi-point inspection and a 12-month warranty (illustrative).</p>
+<div class="spec">${[['Year', v.year], ['Mileage', v.km.toLocaleString() + ' km'], ['Transmission', v.trans], ['Engine', v.engine], ['Fuel', v.fuel], ['Fuel economy', eco(v)], ['Body', v.body], ['Condition', v.cond], ['Location', v.loc], ['Availability', v.status]].map(s => `<div><small>${s[0]}</small>${s[1]}</div>`).join('')}</div>
+<div class="grid g2">${L('Interior', ['Leather upholstery', 'Heated & ventilated seats', 'Panoramic display', 'Ambient lighting'])}${L('Exterior', ['LED matrix headlights', 'Alloy wheels', 'Panoramic roof', 'Power tailgate'])}${L('Safety', ['Adaptive cruise control', 'Lane-keep assist', 'Blind-spot monitoring', '360° camera', '8 airbags'])}</div>
+<h2 style="margin-top:48px">Similar vehicles</h2><div class="grid">${sim.map(card).join('')}</div></div>
+<dialog id="lb" aria-label="Vehicle gallery"><div class="row" style="justify-content:flex-end;margin:0 0 8px"><button class="btn ghost sm" data-g="x">Close ✕</button></div><div class="lbr"><button class="btn ghost" data-g="-1" aria-label="Previous image">‹</button><div id="lbi"></div><button class="btn ghost" data-g="1" aria-label="Next image">›</button></div></dialog>`,
+                init() {
+                    let i = 0, a = []; const lb = q('#lb');
+                    const th = () => { q('#ths').innerHTML = a.map(p => `<button class="th" aria-label="${p.kind} photo"><img src="${esc(p.src)}" alt="" loading="lazy" width="300" height="188"></button>`).join(''); qa('.th').forEach((b, k) => b.onclick = () => show(k)) };
+                    const show = n => {
+                        if (!a.length) { q('#gm').innerHTML = '<span class="np">Photos could not be loaded.<br>Check your connection and refresh.</span>'; q('#gc').textContent = ''; q('#gcr').textContent = ''; q('#ths').innerHTML = ''; return }
+                        i = (n + a.length) % a.length; const p = a[i], im = `<img src="${esc(p.src)}" alt="${esc(v.name + ' ' + p.kind.toLowerCase())}" width="1200" height="750">`;
+                        q('#gm').innerHTML = im; q('#lbi').innerHTML = im; q('#gm img').onerror = () => { a.splice(i, 1); th(); show(i) };
+                        q('#gc').textContent = `${p.kind} (${i + 1} of ${a.length})`;
+                        q('#gcr').innerHTML = `Photo: ${esc(p.credit)}${p.lic ? ' · ' + esc(p.lic) : ''} · <a href="${esc(p.page)}" target="_blank" rel="noopener" style="text-decoration:underline">Source</a>`;
+                        qa('.th').forEach((b, k) => b.setAttribute('aria-current', k === i))
+                    };
+                    galNav = d => show(i + d); galClose = () => lb.close(); q('#gopen').onclick = () => a.length && lb.showModal();
+                    getPhotos(v, true).then(r => { a = r.slice(); th(); show(0) });
+                    const s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ldv'; s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Car', name: v.name, brand: v.brand, model: v.model, vehicleModelDate: v.year, mileageFromOdometer: { '@type': 'QuantitativeValue', value: v.km, unitCode: 'KMT' }, fuelType: v.fuel, offers: { '@type': 'Offer', price: v.price, priceCurrency: CFG.cur } }); document.head.append(s)
+                }
+            }
+        };
+        let cmpDraw = () => { };
+        const cmpP = () => ({
+            title: 'Compare', html: `<div class="pg wrap"><p class="eyebrow">Compare</p><h1 class="h">Compare vehicles</h1><div class="grid g2">${[0, 1, 2].map(i => `<label class="sel">Vehicle ${i + 1}<select data-cs><option value="">Select a vehicle</option>${V.map(v => `<option value="${v.id}" ${cmp[i] === v.id ? 'selected' : ''}>${v.name}</option>`).join('')}</select></label>`).join('')}</div><div id="ct" style="margin-top:24px"></div></div>`, init() {
+                const rows = [['Price', v => usd(v.price)], ['Year', v => v.year], ['Mileage', v => v.km.toLocaleString() + ' km'], ['Engine', v => v.engine], ['Transmission', v => v.trans], ['Fuel', v => v.fuel], ['Body', v => v.body], ['Condition', v => v.cond], ['Major features', feat]];
+                cmpDraw = () => { const vs = cmp.map(id => V.find(v => v.id === id)).filter(Boolean); q('#ct').innerHTML = vs.length < 2 ? '<p class="lead">Select at least two vehicles to compare.</p>' : `<div class="tw"><table><thead><tr><th></th>${vs.map(v => `<th>${v.name}<br><button class="btn ghost sm" data-rm="${v.id}">Remove</button></th>`).join('')}</tr></thead><tbody>${rows.map(([l, f]) => `<tr><th scope="row">${l}</th>${vs.map(v => `<td>${f(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` };
+                cmpDraw(); qa('[data-cs]').forEach(s => s.onchange = () => { cmp = [...new Set(qa('[data-cs]').map(x => x.value).filter(Boolean))]; store.set('cmp', cmp); cmpDraw() })
+            }
+        });
+        const fin = () => ({
+            title: 'Financing', html: `<div class="pg wrap"><p class="eyebrow">Financing</p><h1 class="h">Car finance calculator</h1><div class="grid g2"><div class="box"><div class="grid" style="grid-template-columns:1fr 1fr;gap:12px"><label>Vehicle price<input type="number" id="c-p" value="60000" min="1000"></label><label>Down payment<input type="number" id="c-d" value="12000" min="0"></label><label>Interest rate (% APR)<input type="number" id="c-r" value="7.5" min="0" step="0.1"></label><label>Loan duration<select id="c-n">${[12, 24, 36, 48, 60, 72, 84].map(n => `<option ${n === 60 ? 'selected' : ''} value="${n}">${n} months</option>`).join('')}</select></label></div></div>
+<div class="box" aria-live="polite"><p class="meta">Estimated monthly payment</p><p class="price" id="o-m" style="font-size:2.4rem"></p><p>Loan amount: <b id="o-l"></b></p><p>Total interest: <b id="o-i"></b></p><p>Total repayment: <b id="o-t"></b></p><p class="meta" style="margin-top:12px">Estimates only. This is not a financial offer, quote or loan approval.</p></div></div></div>`, init() {
+                const calc = () => { const P = Math.max(+q('#c-p').value || 0, 0), D = Math.min(Math.max(+q('#c-d').value || 0, 0), P), r = Math.max(+q('#c-r').value || 0, 0), n = +q('#c-n').value, L = P - D, m = pmt(L, r, n); q('#o-m').textContent = usd(m); q('#o-l').textContent = usd(L); q('#o-t').textContent = usd(m * n); q('#o-i').textContent = usd(m * n - L) };
+                ['#c-p', '#c-d', '#c-r', '#c-n'].forEach(s => q(s).addEventListener('input', calc)); calc()
+            }
+        });
+        const demo = '<p class="meta">Frontend demo: details stay in your browser and are not sent anywhere.</p>';
+        const sell = () => ({ title: 'Sell Your Car', html: `<div class="pg wrap"><p class="eyebrow">Sell</p><h1 class="h">Sell your car</h1><form class="box" data-form="sell" novalidate><div class="grid">${fld('Your name', 'name', 'text', 'required autocomplete="name"')}${fld('Email', 'email', 'email', 'required autocomplete="email"', 'Enter a valid email')}${fld('Phone', 'phone', 'tel', 'required autocomplete="tel"', 'Enter a valid phone number')}${fld('Brand', 'brand')}${fld('Model', 'model')}${fld('Year', 'year', 'number', 'required min="1990" max="2027"', 'Enter a year 1990–2027')}${fld('Mileage (km)', 'km', 'number', 'required min="0"', 'Enter mileage')}${fsel('Condition', 'cond', ['Excellent', 'Good', 'Fair', 'Needs work'])}${fld('Asking price', 'price', 'number', 'required min="1"', 'Enter a price')}</div><label style="margin-top:14px">Additional description<textarea name="desc"></textarea></label><label style="margin-top:14px">Photo (JPG, PNG or WebP, max 5 MB)<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"><span class="err" role="alert"></span></label><div id="pv"></div><div class="row"><button class="btn">Submit enquiry</button></div>${demo}</form><div class="box ok" id="ok" hidden role="status" tabindex="-1"></div></div>` });
+        const drive = id => ({ title: 'Test Drive', html: `<div class="pg wrap"><p class="eyebrow">Test drive</p><h1 class="h">Book a test drive</h1><form class="box" data-form="drive" novalidate><div class="grid">${fld('Your name', 'name', 'text', 'required autocomplete="name"')}${fld('Email', 'email', 'email', 'required autocomplete="email"', 'Enter a valid email')}${fld('Phone', 'phone', 'tel', 'required autocomplete="tel"', 'Enter a valid phone number')}<label>Vehicle<select name="vehicle" id="vehicle" required data-err="Please choose a vehicle"><option value="">Select…</option>${V.filter(v => v.status !== 'Sold').map(v => `<option ${v.id === id ? 'selected' : ''}>${v.name}</option>`).join('')}</select><span class="err" role="alert"></span></label>${fld('Preferred date', 'date', 'date', `required min="${today}"`, 'Choose today or a future date')}${fsel('Preferred time', 'time', ['09:00', '10:30', '12:00', '14:00', '15:30', '17:00'])}${fsel('Location', 'loc', LOCS)}</div><label style="margin-top:14px">Additional requests<textarea name="notes"></textarea></label><div class="row"><button class="btn">Request test drive</button></div>${demo}</form><div class="box ok" id="ok" hidden role="status" tabindex="-1"></div></div>` });
+        const dash = () => {
+            const e = store.get('enq', []), d = store.get('drv', []); const li = a => a.length ? `<ul>${a.map(x => `<li>${esc(x.t)}${x.when ? ' · ' + esc(x.when) : ''} <span class="meta">(${esc(x.at)})</span></li>`).join('')}</ul>` : '<p class="meta">Nothing yet.</p>';
+            return { title: 'Dashboard', html: `<div class="pg wrap" id="dash"><p class="eyebrow">Dashboard</p><h1 class="h">Your saved activity</h1><p class="meta">Stored in this browser only (LocalStorage). This is not a real account system.</p><h2 style="margin-top:28px">Saved vehicles</h2>${favs.length ? `<div class="grid">${favs.map(id => V.find(v => v.id === id)).filter(Boolean).map(card).join('')}</div><div class="row"><button class="btn ghost sm" data-clear="fav">Clear saved vehicles</button></div>` : '<p class="lead">No saved vehicles yet. Tap “Save” on any car.</p>'}<div class="grid g2" style="margin-top:32px"><div class="box"><h3>Recent enquiries</h3>${li(e)}</div><div class="box"><h3>Test-drive requests</h3>${li(d)}</div></div></div>` }
+        };
+        const reviews = () => ({ title: 'Reviews', html: `<div class="pg wrap"><p class="eyebrow">Reviews</p><h1 class="h">Customer reviews</h1><p class="meta">Illustrative demo reviews, not verified customer feedback.</p><div class="grid" style="margin-top:20px">${REV.map(revCard).join('')}</div></div>` });
+        const blog = id => {
+            if (!id) return { title: 'Blog', html: `<div class="pg wrap"><p class="eyebrow">Blog</p><h1 class="h">Automotive journal</h1><p class="meta">Demo articles.</p><div class="grid" style="margin-top:20px">${BLOG.map(blogCard).join('')}</div></div>` };
+            const b = BLOG.find(x => x[0] === id); return b ? { title: b[1], html: `<article class="pg wrap" style="max-width:760px"><a class="lead" href="#/blog">← All articles</a><p class="eyebrow" style="margin-top:20px">${b[2]} · ${b[3]}</p><h1 class="h">${b[1]}</h1>${b[4].map(p => `<p class="lead" style="margin-bottom:16px">${p}</p>`).join('')}</article>` } : nf()
+        };
+        const about = () => ({ title: 'About', html: `<div class="pg wrap"><p class="eyebrow">About us</p><h1 class="h">A dealership built on trust</h1><p class="lead">Founded to make premium car buying transparent and enjoyable. (Placeholder history: replace with the client’s story.)</p><div class="grid g2" style="margin-top:28px">${[['Mission', 'Deliver exceptional vehicles with honest advice.'], ['Vision', 'The most trusted premium dealership in the region.'], ['Facilities', 'Climate-controlled showroom, service bay, client lounge.'], ['Service standards', 'Same-day replies, written inspection reports, 12-month warranty.']].map(x => `<div class="box"><h3>${x[0]}</h3><p class="lead">${x[1]}</p></div>`).join('')}</div><h2 style="margin-top:48px">Our team</h2><div class="grid">${['Sales Director', 'Finance Manager', 'Head Technician', 'Client Care Lead'].map(r => `<div class="box"><h3>${r}</h3><p class="meta">Placeholder profile</p></div>`).join('')}</div><h2 style="margin-top:48px">Trust indicators</h2><div class="chips">${['150-point inspection', '12-month warranty', 'Verified history', 'Secure payments'].map(t => `<span class="chip">✓ ${t}</span>`).join('')}</div></div>` });
+        const contact = () => ({ title: 'Contact', html: `<div class="pg wrap"><p class="eyebrow">Contact</p><h1 class="h">Get in touch</h1><div class="grid g2">${contactBox()}<form class="box" data-form="contact" novalidate>${fld('Name', 'name', 'text', 'required autocomplete="name"')}${fld('Email', 'email', 'email', 'required autocomplete="email"', 'Enter a valid email')}<label style="margin-top:10px">Message<textarea name="msg" required data-err="Please write a message"></textarea><span class="err" role="alert"></span></label><div class="row"><button class="btn">Send message</button></div>${demo}</form></div><div class="box ok" id="ok" hidden role="status" tabindex="-1"></div></div>` });
+        const nf = () => ({ title: 'Not found', html: '<div class="pg wrap"><h1 class="h">Page not found</h1><a class="btn" href="#/home">Back home</a></div>' });
+        const routes = { '': home, home, inventory: inv, brands: brandsP, vehicle: veh, compare: cmpP, financing: fin, sell, 'test-drive': drive, dashboard: dash, reviews, blog, about, contact };
+        /* ===== Router ===== */
+        const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.dataset.n) count(e.target); io.unobserve(e.target) } }), { threshold: .12 }) : null;
+        const count = el => { const n = +el.dataset.n, s = el.dataset.s || ''; if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.textContent = n.toLocaleString() + s; return } let t0; const st = t => { t0 ??= t; const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(n * p).toLocaleString() + s; if (p < 1) requestAnimationFrame(st) }; requestAnimationFrame(st) };
+        let first = true;
+        function route() {
+            const [p = '', a] = location.hash.replace(/^#\/?/, '').split('/'); const pg = (routes[p] || nf)(a);
+            q('#ldv')?.remove(); q('#app').innerHTML = pg.html; document.title = `${pg.title} | ${CFG.name}`; window.scrollTo(0, 0);
+            qa('nav a').forEach(l => l.getAttribute('href').split('/')[1] === (p || 'home') ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
+            pg.init?.(); sync(); qa('.rv,[data-n]').forEach(el => io ? io.observe(el) : (el.classList.add('in'), el.dataset.n && count(el)));
+            q('#nav').classList.remove('open'); q('.burger').setAttribute('aria-expanded', 'false'); if (!first) q('#app').focus({ preventScroll: true }); first = false
+        }
+        /* ===== State, validation, events ===== */
+        const toast = m => { const t = q('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200) };
+        const sync = () => { hydrate(); qa('[data-fav]').forEach(b => { const on = FAV(b.dataset.fav); b.setAttribute('aria-pressed', on); b.textContent = on ? '♥ Saved' : '♡ Save' }); q('#fc').textContent = favs.length };
+        const toggleFav = id => { favs = FAV(id) ? favs.filter(x => x !== id) : [...favs, id]; store.set('fav', favs); toast(FAV(id) ? 'Saved to favorites' : 'Removed from favorites'); q('#dash') ? route() : sync() };
+        const val = f => { let ok = true; qa('[required]', f).forEach(el => { const v = el.value.trim(); const bad = !v || !el.checkValidity() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) || (el.type === 'tel' && !/^[+\d][\d\s()-]{6,}$/.test(v)) || (el.type === 'date' && v < today); el.setAttribute('aria-invalid', bad); const m = el.parentElement.querySelector('.err'); if (m) m.textContent = bad ? (el.dataset.err || 'Please complete this field') : ''; if (bad) { if (ok) el.focus(); ok = false } }); return ok };
+        document.addEventListener('submit', e => {
+            const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault(); const k = f.dataset.form;
+            if (k === 'search') { F = { ...F0, brand: q('#h-brand').value, body: q('#h-body').value, max: q('#h-max').value }; go('#/inventory'); return }
+            if (!val(f)) return; const d = Object.fromEntries(new FormData(f)), ok = q('#ok'); let h = '';
+            if (k === 'drive') { log('drv', { t: d.vehicle, when: `${d.date} ${d.time}` }); h = `<h3>Request received, ${esc(d.name)}.</h3><p class="lead">We’ll confirm ${esc(d.vehicle)} on ${esc(d.date)} at ${esc(d.time)} (${esc(d.loc)}). This is a demo: nothing has been sent. For real confirmation:</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="${wa(`Hello ${CFG.name}, I'd like to book a test drive for ${d.vehicle} on ${d.date} at ${d.time} (${d.loc}). Name: ${d.name}.`)}">Confirm on WhatsApp</a></div>` }
+            if (k === 'sell') { log('enq', { t: `Sell: ${d.year} ${d.brand} ${d.model}` }); h = `<h3>Thank you, ${esc(d.name)}.</h3><p class="lead">Your ${esc(d.year)} ${esc(d.brand)} ${esc(d.model)} enquiry is recorded in this demo only. A real site would now send it to the sales team.</p>` }
+            if (k === 'contact') { log('enq', { t: 'Contact message' }); h = `<h3>Message ready, ${esc(d.name)}.</h3><p class="lead">In a live site this would be emailed to the dealership. Nothing was sent in this demo.</p>` }
+            ok.innerHTML = h; ok.hidden = false; ok.focus(); f.reset(); qa('#pv').forEach(p => p.innerHTML = '')
+        });
+        document.addEventListener('change', e => {
+            const i = e.target; if (i.id !== 'photo') return; const f = i.files[0], m = q('#pv'), er = i.parentElement.querySelector('.err'); m.innerHTML = ''; er.textContent = ''; if (!f) return;
+            if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 5e6) { er.textContent = 'Please use a JPG, PNG or WebP image under 5 MB.'; i.value = ''; return }
+            const im = new Image(); im.alt = 'Selected vehicle photo preview'; im.src = URL.createObjectURL(f); m.append(im)
+        });
+        document.addEventListener('click', e => {
+            const t = e.target.closest('button,a'); if (!t) return; const d = t.dataset;
+            if (d.fav) toggleFav(d.fav);
+            else if (d.cmp) { if (cmp.includes(d.cmp)) toast('Already in comparison'); else if (cmp.length >= 3) toast('Compare up to 3 vehicles'); else { cmp.push(d.cmp); store.set('cmp', cmp); toast(`Added to compare (${cmp.length}/3)`) } }
+            else if (d.rm) { cmp = cmp.filter(x => x !== d.rm); store.set('cmp', cmp); route() }
+            else if (d.cat !== undefined && q('#grid')) { F.cat = d.cat; invDraw() }
+            else if (d.brand) { F = { ...F0, brand: d.brand }; go('#/inventory') }
+            else if (d.clear) { store.set(d.clear, []); if (d.clear === 'fav') favs = []; route() }
+            else if (d.sl) q('#sl').scrollBy({ left: d.sl * 320, behavior: 'smooth' });
+            else if (d.g) d.g === 'x' ? galClose() : galNav(+d.g);
+            else if (d.log) log('enq', { t: d.log });
+            else if (t.classList.contains('burger')) { const o = q('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', o) }
+        });
+        document.addEventListener('keydown', e => { if (!q('#gal')) return; if (!(q('#lb').open || q('#gal').contains(document.activeElement))) return; if (e.key === 'ArrowRight') galNav(1); if (e.key === 'ArrowLeft') galNav(-1) });
+        q('#waf').href = wa(`Hello ${CFG.name}, I have a question about your vehicles.`);
+        addEventListener('hashchange', route); route();
+    </script>
+</body>
+
+</html>
